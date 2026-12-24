@@ -2,23 +2,18 @@
 
 declare(strict_types=1);
 
-use UAMSWeb\AddonTemplate\ServiceProvider;
-
 /**
- * `composer.json` registers the add-on's service provider for Laravel package
- * discovery, which is how a host application boots it.
+ * The package is a plain library: a host imports its JavaScript module from
+ * `vendor/`, so it registers nothing with Statamic or Laravel.
  *
  * @command  vendor/bin/pest tests/Unit/PackageTest.php
  */
-it('lists its service provider in composer.json so the host discovers it', function (): void {
-    // Read composer.json and confirm it was readable
-    $contents = file_get_contents(__DIR__.'/../../composer.json');
-    expect($contents)->toBeString();
+it('registers nothing with Statamic or Laravel', function (): void {
+    // Read and decode the manifest
+    /** @var array{type: string, extra?: array<string, mixed>} $manifest */
+    $manifest = json_decode((string) file_get_contents(dirname(__DIR__, 2).'/composer.json'), true, flags: JSON_THROW_ON_ERROR);
 
-    // Decode the manifest
-    /** @var array{extra: array{laravel: array{providers: list<string>}}} $manifest */
-    $manifest = json_decode((string) $contents, true, flags: JSON_THROW_ON_ERROR);
-
-    // Expect the provider among the discovered providers
-    expect($manifest['extra']['laravel']['providers'])->toContain(ServiceProvider::class);
+    // Expect a library with no add-on or provider registration
+    expect($manifest['type'])->toBe('library')
+        ->and($manifest['extra'] ?? [])->not->toHaveKeys(['statamic', 'laravel']);
 });

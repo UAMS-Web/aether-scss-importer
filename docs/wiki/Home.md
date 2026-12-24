@@ -1,13 +1,13 @@
-Replace this paragraph with what the add-on does and who it is for.
+Aether SCSS Importer lets installed Statamic add-ons contribute general SCSS to a site's Vite build. It is for the developers of those sites and add-ons. The importer is not built yet.
 
-This wiki holds the documentation: a walkthrough, task guides by role, the reference, and troubleshooting. The [README](https://github.com/UAMS-Web/statamic-addon-template#readme) keeps an overview, the requirements and installation.
+This wiki holds the documentation: a walkthrough, task guides by role, the reference, and troubleshooting. The [README](https://github.com/UAMS-Web/aether-scss-importer#readme) keeps an overview, the requirements and installation.
 
 The pages in this folder are skeletons, one per page shape the `github-wiki` skill describes. Copy each, fill it in, rename it for its subject, and keep Home, the sidebar and the footer listing the same pages under the same labels.
 
 ## Getting started
 
-- [Installation (README)](https://github.com/UAMS-Web/statamic-addon-template#installation): add the package to a Statamic install.
-- [Walkthrough](Walkthrough.md): a first use of the add-on, from nothing to a visible result.
+- [Installation (README)](https://github.com/UAMS-Web/aether-scss-importer#installation): add the package to a Statamic install.
+- [Walkthrough](Walkthrough.md): a first use of the package, from nothing to a visible result.
 
 ## Guides
 
@@ -23,4 +23,4 @@ The pages in this folder are skeletons, one per page shape the `github-wiki` ski
 
 ## Project
 
-- [Project](Project.md): where the add-on is developed and how to report a problem.
+- [Project](Project.md): where the package is developed and how to report a problem.

@@ -31,24 +31,13 @@ it('is licensed under MIT', function (): void {
     expect(submissionManifest()['license'] ?? null)->toBe('MIT');
 });
 
-it('is a statamic-addon under the uams-web vendor', function (): void {
+it('is a library under the uams-web vendor', function (): void {
     // Read the manifest
     $manifest = submissionManifest();
 
-    // Expect the add-on type and the uams-web vendor
-    expect($manifest['type'])->toBe('statamic-addon')
+    // Expect the library type and the uams-web vendor
+    expect($manifest['type'])->toBe('library')
         ->and($manifest['name'])->toStartWith('uams-web/');
-});
-
-it('names and describes itself for the Control Panel', function (): void {
-    // Read the manifest's extra section
-    /** @var array{statamic?: array{name?: string, description?: string}, laravel?: array{providers?: list<string>}} $extra */
-    $extra = submissionManifest()['extra'];
-
-    // Expect a name, a description and a discovered provider
-    expect($extra['statamic']['name'] ?? '')->not->toBeEmpty()
-        ->and($extra['statamic']['description'] ?? '')->not->toBeEmpty()
-        ->and($extra['laravel']['providers'] ?? [])->not->toBeEmpty();
 });
 
 it('ships the checklist the readiness fields come from', function (): void {

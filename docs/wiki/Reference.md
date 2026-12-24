@@ -6,9 +6,6 @@
 
 ## Example
 
-```php
-// config/statamic-addon-template.php
-return [
-    'some_key' => 'value',
-];
+```text
+some_key = value
 ```

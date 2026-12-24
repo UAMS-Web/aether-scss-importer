@@ -1,12 +1,14 @@
 {
-    "name": "uams-web/statamic-addon-template",
-    "description": "Starting point for UAMS Statamic add-ons. Replace this description when you start an add-on from it.",
+    "name": "uams-web/aether-scss-importer",
+    "description": "Sass importer that adds the general SCSS of installed Statamic add-ons to a host Vite build.",
     "keywords": [
         "statamic",
-        "statamic-addon"
+        "sass",
+        "scss",
+        "vite"
     ],
-    "type": "statamic-addon",
-    "homepage": "https://github.com/UAMS-Web/statamic-addon-template",
+    "type": "library",
+    "homepage": "https://github.com/UAMS-Web/aether-scss-importer",
     "license": "MIT",
     "authors": [
         {
@@ -18,29 +20,20 @@
         }
     ],
     "support": {
-        "issues": "https://github.com/UAMS-Web/statamic-addon-template/issues",
-        "source": "https://github.com/UAMS-Web/statamic-addon-template"
+        "issues": "https://github.com/UAMS-Web/aether-scss-importer/issues",
+        "source": "https://github.com/UAMS-Web/aether-scss-importer"
     },
     "autoload": {
         "psr-4": {
-            "UAMSWeb\\AddonTemplate\\": "src/"
+            "UAMSWeb\\Aether\\ScssImporter\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "UAMSWeb\\AddonTemplate\\Tests\\": "tests/"
+            "UAMSWeb\\Aether\\ScssImporter\\Tests\\": "tests/"
         }
     },
     "extra": {
-        "statamic": {
-            "name": "Statamic Addon Template",
-            "description": "Replace this description when you start an add-on from the template."
-        },
-        "laravel": {
-            "providers": [
-                "UAMSWeb\\AddonTemplate\\ServiceProvider"
-            ]
-        },
         "composer-exit-on-patch-failure": true
     },
     "require": {
@@ -88,9 +81,9 @@
             "@php -r \"is_file('scripts/setup-git-hooks.php') && require 'scripts/setup-git-hooks.php';\"",
             "@php .claude/skills/upstream-patch-lifecycle/scripts/ensure-patches-applied.php"
         ],
-        "test": "pest --parallel --testsuite=Unit,Integration",
+        "test": "pest --parallel --testsuite=Unit",
         "test:tia": "pest --tia --locally",
-        "test:serial": "pest --testsuite=Unit,Integration",
+        "test:serial": "pest --testsuite=Unit",
         "stan": "phpstan analyse --no-progress --memory-limit=2G",
         "test:mutate-ignore": "@php .claude/skills/pest-testing/scripts/check-mutate-ignore.php",
         "test:parallel-safe": "@php scripts/check-parallel-safe-tests.php",
@@ -117,11 +110,7 @@
         "test:refactor": "rector --dry-run",
         "test:refactor:sweep": "rector --dry-run --clear-cache --config=rector-sweep.php",
         "pint": "pint",
-        "test:pint": "pint --test",
-        "mutate": [
-            "Composer\\Config::disableProcessTimeout",
-            "@php vendor/bin/pest --mutate --path=src"
-        ]
+        "test:pint": "pint --test"
     },
     "minimum-stability": "stable",
     "prefer-stable": true

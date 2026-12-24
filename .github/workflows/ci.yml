@@ -12,13 +12,10 @@ name: CI
 # THE PIN. `uses:` names a release tag of the reusable workflow, never a branch, so a change to
 # the chain reaches this repository only when the tag here moves. Dependabot offers that move in a
 # pull request.
-# `mutate: false` because the template's `src/` holds no code a mutator changes: the chain's full
-# mutation pass on a push to `main` would create no mutants and fail by design (measured:
-# `composer mutate -- --min=100` prints "0 Mutations for 0 Files created", exit 1). An add-on whose
-# `src/` has code deletes that input. `mutate-ignore: true` keeps the check of the
-# `@pest-mutate-ignore` annotations: the chain's `mutation` job still runs that check and skips the
-# mutation run inside it. `Chain result` accepts a job that an input switched off and fails on any
-# other skip.
+# `mutate: false` because the package has no PHP code to mutate: it ships a JavaScript module.
+# `mutate-ignore: true` keeps the check of `@pest-mutate-ignore` annotations: the chain's `mutation`
+# job still runs that check and skips the mutation run inside it. `Chain result` accepts a job that
+# an input switched off and fails on any other skip.
 #
 # RUNNER LEGS. Every job runs on `ubuntu-latest`, and the chain's `pest` job on `windows-latest` too
 # (`windows-jobs: pest`): parallel Pest workers have failed in ways only Windows shows. No job runs
@@ -31,8 +28,8 @@ name: CI
 # `if: vars.RUN_REMOTE_CI != 'false'`: with the variable set to `false` the jobs report `skipped`
 # and consume no runner minutes; unset, or any other value, runs them as before. A skipped job
 # reports `Success`, so a green required check while the switch is off means nothing ran, not that
-# the code passed; `composer ci` is the gate then. The add-ons generated from this repository are
-# public, where minutes are free and nobody sets the variable, so the gate does nothing there.
+# the code passed; `composer ci` is the gate then. This repository is
+# public, where minutes are free and nobody sets the variable, so the gate does nothing here.
 # `scripts/remote-ci-gate.test.mjs` fails when a job is added without it.
 #
 # REQUIRED CHECKS. `main` requires three status checks by name, through the organization's atomic
@@ -173,37 +170,6 @@ jobs:
       - run: npm ci
       - run: npm run spell
 
-  built-assets:
-    name: Built assets (resources/dist matches source)
-    runs-on: ubuntu-latest
-    # Budget kill-switch: see the RUN_REMOTE_CI note in the header.
-    if: vars.RUN_REMOTE_CI != 'false'
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: '22'
-
-      - name: Pin npm to the engines floor
-        run: npm install -g npm@^11.10.0
-
-      - run: npm ci
-
-      # The built files are committed, because a Composer install does not run npm. A fresh
-      # build that differs from what is committed means the sources changed without a rebuild.
-      - run: npm run build
-      - name: Fail if the committed build is out of date
-        run: |
-          changes=$(git status --porcelain -- resources/dist)
-          if [ -n "$changes" ]; then
-            echo "$changes"
-            echo "::error::resources/dist differs from a fresh build. Run npm run build and commit the result."
-            exit 1
-          fi
-
   parallel-safe:
     name: Parallel-safe tests (no shared state)
     runs-on: ubuntu-latest
@@ -219,7 +185,7 @@ jobs:
       # Dependency-free, so it needs PHP and nothing else.
       - run: composer test:parallel-safe
 
-  # The add-on promises `statamic/cms` at its `composer.json` constraint and PHP ^8.4, and every
+  # The package promises `statamic/cms` at its `composer.json` constraint and PHP ^8.4, and every
   # job above runs one combination. These legs run the dependency-sensitive checks (Larastan and
   # Pest) against the others:
   #   - lowest: the lowest `statamic/cms` the constraint allows, with the dependencies it needs
@@ -321,7 +287,7 @@ jobs:
   # otherwise fail on those skips and block every merge, where the switch means "nothing ran".
   ci:
     name: CI
-    needs: [checks, decision-log, audit, scripts, spell, built-assets, parallel-safe, compatibility-lowest, compatibility-highest, compatibility-php85]
+    needs: [checks, decision-log, audit, scripts, spell, parallel-safe, compatibility-lowest, compatibility-highest, compatibility-php85]
     if: always() && vars.RUN_REMOTE_CI != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 5
