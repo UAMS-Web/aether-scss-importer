@@ -1,20 +1,27 @@
-One entry per symptom, as you meet it: the message or behavior, its cause, and the fix.
+One entry per symptom, as you meet it. The build messages start with `aether-scss-importer:` and name the package or file at fault.
 
-- [A symptom as the reader meets it](#a-symptom-as-the-reader-meets-it)
-- [Fixed](#fixed)
+- [installed.json not found](#installedjson-not-found)
+- [A declaration is refused](#a-declaration-is-refused)
+- [A newly installed add-on does not appear under the dev server](#a-newly-installed-add-on-does-not-appear-under-the-dev-server)
 
-## A symptom as the reader meets it
+## installed.json not found
 
-The page does <what the reader sees>, and the log holds:
+**Cause:** the front end is being built before Composer has installed the site's packages.
 
-```text
-local.ERROR: <the exact message>
-```
+**Fix:** run `composer install`, then build.
 
-**Cause:** <why it happens.>
+## A declaration is refused
 
-**Fix:** <what to change.>
+The message says one of these: `extra.aether.scss` is not a list of paths, a path is outside the package, a declared file does not exist, or a path is not a `.scss` or `.sass` file.
 
-## Fixed
+**Cause:** the named add-on's `composer.json` declares something the importer will not load.
 
-Problems fixed in a release stay here, with the release that fixed them, instead of being deleted.
+**Fix:** correct the declaration in the add-on, release it, and update it in the site.
+
+## A newly installed add-on does not appear under the dev server
+
+Under `vite`, an edit to a file an add-on already declares is picked up on the next request. A change to which files are declared (an add-on installed, updated or removed) is not picked up on its own, because `installed.json` is not part of the stylesheet's import graph.
+
+**Fix:** save any SCSS file the stylesheet imports, or restart the dev server.
+
+Measured on Windows with Vite 8 through the dev server in middleware mode. macOS is not yet measured.

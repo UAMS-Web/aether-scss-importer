@@ -4,8 +4,6 @@ A Sass importer that lets installed Statamic add-ons contribute general SCSS to 
 
 The host adds `@import "aether:general";` to an SCSS entry, and the importer answers it with one import for each file an installed add-on declares under `extra.aether.scss` in its `composer.json`, in package-name order.
 
-**The importer is not built yet.** It is tracked in [issue 1](https://github.com/UAMS-Web/aether-scss-importer/issues/1). This repository currently holds the package skeleton.
-
 ## Requirements
 
 PHP 8.4 or later and Statamic 6.43.2 or later, matching `composer.json`.
@@ -19,6 +17,56 @@ composer require uams-web/aether-scss-importer
 ```
 
 It is not on Packagist yet.
+
+## Host setup
+
+Set this up once in the site. `import.meta.dirname` is the directory that holds `vendor/`.
+
+```js
+// vite.config.js
+import { aetherScssImporter } from './vendor/uams-web/aether-scss-importer/src/aether-scss-importer.mjs'
+
+export default defineConfig({
+    css: {
+        preprocessorOptions: {
+            scss: {
+                importers: [aetherScssImporter(import.meta.dirname)],
+            },
+        },
+    },
+})
+```
+
+```scss
+// Each entry that should carry add-on SCSS, after the site's variables and mixins
+@import "aether:general";
+```
+
+## What an add-on declares
+
+In the add-on's `composer.json`. The package must also carry `extra.statamic`, as every Statamic add-on does.
+
+```json
+"extra": {
+    "aether": {
+        "scss": ["resources/scss/general/_index.scss"]
+    }
+}
+```
+
+- The paths are `.scss` or `.sass` files, relative to the package and inside it.
+- List an index file that imports the add-on's own partials. A partial added later is one line in that index, with no change to the site.
+- An add-on that declares nothing changes nothing, and a file that is not declared (or imported by a declared one) is not loaded.
+
+## Load order
+
+Add-ons load in package-name order, each add-on's files in the order it lists them, all where the `@import "aether:general";` line sits.
+
+## Name collisions
+
+The files are loaded with `@import`, so every variable, mixin and function is global. When two add-ons define the same name, the later one silently replaces the earlier one for everything compiled after it. Prefix every member with the add-on's name, such as `$logo-list-gap` or `@mixin logo-list-grid`.
+
+The [wiki pages](docs/wiki/Home.md) cover the build errors and the dev server.
 
 ## Development
 

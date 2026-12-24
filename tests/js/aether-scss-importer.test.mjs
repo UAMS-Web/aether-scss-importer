@@ -62,7 +62,7 @@ afterEach(() => {
 describe('declaredAddonScss', () => {
     it('finds nothing when no add-on declares SCSS', () => {
         writeInstalled([
-            addPackage('uams-web/aether-kirk', { statamic: { name: 'Kirk' } }),
+            addPackage('uams-web/aether-alpha', { statamic: { name: 'Alpha' } }),
             addPackage('laravel/framework', {}),
         ])
 
@@ -71,14 +71,14 @@ describe('declaredAddonScss', () => {
 
     it('lists add-ons in package-name order and each add-on\'s files in declared order', () => {
         writeInstalled([
-            addPackage('uams-web/aether-spock', { statamic: {}, aether: { scss: ['b.scss', 'a.scss'] } }, { 'a.scss': '', 'b.scss': '' }),
-            addPackage('uams-web/aether-kirk', { statamic: {}, aether: { scss: ['k.scss'] } }, { 'k.scss': '' }),
+            addPackage('uams-web/aether-bravo', { statamic: {}, aether: { scss: ['b.scss', 'a.scss'] } }, { 'a.scss': '', 'b.scss': '' }),
+            addPackage('uams-web/aether-alpha', { statamic: {}, aether: { scss: ['k.scss'] } }, { 'k.scss': '' }),
         ])
 
         expect(declaredAddonScss(root).map(({ name, file }) => [name, path.basename(file)])).toEqual([
-            ['uams-web/aether-kirk', 'k.scss'],
-            ['uams-web/aether-spock', 'b.scss'],
-            ['uams-web/aether-spock', 'a.scss'],
+            ['uams-web/aether-alpha', 'k.scss'],
+            ['uams-web/aether-bravo', 'b.scss'],
+            ['uams-web/aether-bravo', 'a.scss'],
         ])
     })
 
@@ -92,25 +92,25 @@ describe('declaredAddonScss', () => {
 
     it('does not load a file the add-on has but does not declare', () => {
         writeInstalled([
-            addPackage('uams-web/aether-uhura', { statamic: {} }, { 'resources/scss/general/_index.scss': '.x{}' }),
+            addPackage('uams-web/aether-charlie', { statamic: {} }, { 'resources/scss/general/_index.scss': '.x{}' }),
         ])
 
         expect(declaredAddonScss(root)).toEqual([])
     })
 
     it('stops the build, naming the package, when a declared file is missing', () => {
-        writeInstalled([addPackage('uams-web/aether-sulu', { statamic: {}, aether: { scss: ['gone.scss'] } })])
+        writeInstalled([addPackage('uams-web/aether-delta', { statamic: {}, aether: { scss: ['gone.scss'] } })])
 
-        expect(() => declaredAddonScss(root)).toThrow(/uams-web\/aether-sulu declares gone\.scss, but .* does not exist/)
+        expect(() => declaredAddonScss(root)).toThrow(/uams-web\/aether-delta declares gone\.scss, but .* does not exist/)
     })
 
     it('refuses a declared path outside the package', () => {
         writeInstalled([
-            addPackage('uams-web/aether-chekov', { statamic: {}, aether: { scss: ['../aether-scotty/x.scss'] } }),
-            addPackage('uams-web/aether-scotty', { statamic: {} }, { 'x.scss': '' }),
+            addPackage('uams-web/aether-echo', { statamic: {}, aether: { scss: ['../aether-foxtrot/x.scss'] } }),
+            addPackage('uams-web/aether-foxtrot', { statamic: {} }, { 'x.scss': '' }),
         ])
 
-        expect(() => declaredAddonScss(root)).toThrow(/uams-web\/aether-chekov declares \.\.\/aether-scotty\/x\.scss, which is outside the package/)
+        expect(() => declaredAddonScss(root)).toThrow(/uams-web\/aether-echo declares \.\.\/aether-foxtrot\/x\.scss, which is outside the package/)
     })
 
     it.each([
@@ -118,9 +118,9 @@ describe('declaredAddonScss', () => {
         ['an empty path', ['']],
         ['a non-string entry', [7]],
     ])('refuses extra.aether.scss given as %s', (_label, declared) => {
-        writeInstalled([addPackage('uams-web/aether-mccoy', { statamic: {}, aether: { scss: declared } })])
+        writeInstalled([addPackage('uams-web/aether-golf', { statamic: {}, aether: { scss: declared } })])
 
-        expect(() => declaredAddonScss(root)).toThrow(/uams-web\/aether-mccoy declares extra\.aether\.scss as .*; it must be a list of paths/)
+        expect(() => declaredAddonScss(root)).toThrow(/uams-web\/aether-golf declares extra\.aether\.scss as .*; it must be a list of paths/)
     })
 
     it.each([
@@ -130,10 +130,10 @@ describe('declaredAddonScss', () => {
         ['a directory named like a stylesheet', 'folder.scss'],
     ])('refuses %s', (_label, declared) => {
         writeInstalled([
-            addPackage('uams-web/aether-rand', { statamic: {}, aether: { scss: [declared] } }, { 'plain.css': '.x{}', 'resources/a.scss': '', 'folder.scss/a.scss': '' }),
+            addPackage('uams-web/aether-hotel', { statamic: {}, aether: { scss: [declared] } }, { 'plain.css': '.x{}', 'resources/a.scss': '', 'folder.scss/a.scss': '' }),
         ])
 
-        expect(() => declaredAddonScss(root)).toThrow(/uams-web\/aether-rand declares .*, which is not a \.scss or \.sass file/)
+        expect(() => declaredAddonScss(root)).toThrow(/uams-web\/aether-hotel declares .*, which is not a \.scss or \.sass file/)
     })
 
     it('says when installed.json holds no package list', () => {
@@ -165,26 +165,26 @@ describe('generalModuleContents', () => {
 
 describe('aetherScssImporter through Sass', () => {
     it('compiles to the host rule alone when no add-on declares SCSS', async () => {
-        writeInstalled([addPackage('uams-web/aether-kirk', { statamic: {} })])
+        writeInstalled([addPackage('uams-web/aether-alpha', { statamic: {} })])
 
         expect(await compile(`@import "${AETHER_GENERAL_URL}";\n.host { color: blue; }`)).toBe(await compile('.host { color: blue; }'))
     })
 
     it('emits declared add-on rules where the host imports them, and lets the host use their variables', async () => {
         writeInstalled([
-            addPackage('uams-web/aether-spock', { statamic: {}, aether: { scss: ['_index.scss'] } }, { '_index.scss': '$spock-color: green;\n.spock { color: $spock-color; }\n' }),
-            addPackage('uams-web/aether-kirk', { statamic: {}, aether: { scss: ['_index.scss'] } }, { '_index.scss': '.kirk { color: gold; }\n' }),
+            addPackage('uams-web/aether-bravo', { statamic: {}, aether: { scss: ['_index.scss'] } }, { '_index.scss': '$bravo-color: green;\n.bravo { color: $bravo-color; }\n' }),
+            addPackage('uams-web/aether-alpha', { statamic: {}, aether: { scss: ['_index.scss'] } }, { '_index.scss': '.alpha { color: goldenrod; }\n' }),
         ])
 
-        const css = await compile(`.before { color: blue; }\n@import "${AETHER_GENERAL_URL}";\n.host { color: $spock-color; }`)
+        const css = await compile(`.before { color: blue; }\n@import "${AETHER_GENERAL_URL}";\n.host { color: $bravo-color; }`)
 
-        expect(css.indexOf('.before')).toBeLessThan(css.indexOf('.kirk'))
-        expect(css.indexOf('.kirk')).toBeLessThan(css.indexOf('.spock'))
+        expect(css.indexOf('.before')).toBeLessThan(css.indexOf('.alpha'))
+        expect(css.indexOf('.alpha')).toBeLessThan(css.indexOf('.bravo'))
         expect(css).toContain('.host {\n  color: green;\n}')
     })
 
     it('leaves the CSS unchanged when a file is present but not declared', async () => {
-        writeInstalled([addPackage('uams-web/aether-uhura', { statamic: {} }, { '_index.scss': '.undeclared { color: red; }\n' })])
+        writeInstalled([addPackage('uams-web/aether-charlie', { statamic: {} }, { '_index.scss': '.undeclared { color: red; }\n' })])
 
         const css = await compile(`@import "${AETHER_GENERAL_URL}";\n.host { color: blue; }`)
 
@@ -194,11 +194,11 @@ describe('aetherScssImporter through Sass', () => {
     it('carries a partial added later to the CSS with no change to the host source', async () => {
         const source = `@import "${AETHER_GENERAL_URL}";\n.host { color: blue; }`
         const extra = { statamic: {}, aether: { scss: ['resources/scss/general/_index.scss'] } }
-        writeInstalled([addPackage('uams-web/aether-spock', extra, { 'resources/scss/general/_index.scss': '.first { color: red; }\n' })])
+        writeInstalled([addPackage('uams-web/aether-bravo', extra, { 'resources/scss/general/_index.scss': '.first { color: red; }\n' })])
         const before = await compile(source)
 
         // Add a partial inside the add-on and import it from the add-on's own index
-        addPackage('uams-web/aether-spock', extra, {
+        addPackage('uams-web/aether-bravo', extra, {
             'resources/scss/general/_later.scss': '.later { color: green; }\n',
             'resources/scss/general/_index.scss': '.first { color: red; }\n@import "later";\n',
         })
