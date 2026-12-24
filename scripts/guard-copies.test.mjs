@@ -1,5 +1,5 @@
 // The sync delivers guard scripts under `.claude/skills/`. A second copy in `scripts/` drifts,
-// and then `composer ci` and the remote chain disagree (UAMS-Web/statamic-addon-template#195).
+// and then `composer ci` and the remote chain disagree (add-on template issue 195).
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { basename } from 'node:path'

@@ -69,7 +69,6 @@ parameters:
     # do not also list its helper directories under `scanDirectories`; PHPStan
     # rejects the duplicate.
     paths:
-        - src
         - tests
 
     # Host-bound tests, if the add-on grows any, extend the host application's `Tests\TestCase`,

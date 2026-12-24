@@ -113,7 +113,6 @@ return RectorConfig::configure()
     // directory, and in a fork of a vendor plugin only the paths that hold our
     // modifications.
     ->withPaths([
-        __DIR__.'/src',
         __DIR__.'/tests',
     ])
     // WordPress plugins: also analyze the PHP files at the repository root (the

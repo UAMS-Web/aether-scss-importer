@@ -26,52 +26,22 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 
 ---
 
-## 2026-10-14: Started from the add-on template (repository setup)
+## 2026-12-24: The importer is its own package (#1)
 
-**Decision.** This repository started from `UAMS-Web/statamic-addon-template`. It starts with the template's copy of the synced files, which gets no updates until the repository is added to the sync in `UAMS-Web/uams-claude-skills`. It has no `LICENSE`, and `composer.json` has no `license` field.
+**Decision.** The Sass importer for general add-on SCSS is its own Composer package, `uams-web/aether-scss-importer`, required by `uams-web/aether-shared`. It is one JavaScript module a host's Vite config imports from `vendor/`, and it answers `@import "aether:general";`. It is a plain library with no Statamic or Laravel registration.
 
-**Why.** The template is itself a sync target (`UAMS-Web/uams-claude-skills#466`), so "Use this template" copies what its last sync left, and the first sync of the new repository brings those copies up to date. The license waits on the general decision from UAMS legal in `UAMS-Web/uams-statamic#261`.
+**Why.** Every site shares the importer and it changes on its own schedule. An add-on that requires `aether-shared` brings it in, so the host finds it under `vendor/uams-web/aether-scss-importer/`.
 
-**Rejected.** Copying a license from an existing add-on: legal has not decided which license applies.
+**Rejected.** A copy in each host, which would drift. The measured alternatives for loading add-on SCSS (Sass load paths, the `pkg:` importer and Vite's `additionalData`) and their costs are on `UAMS-Web/uams-statamic#2351`.
 
-**Companion.** `UAMS-Web/uams-statamic#261`.
+**Companion.** `UAMS-Web/aether-scss-importer#1`, `UAMS-Web/uams-statamic#2351`.
 
-## 2026-12-05: A template repository skips the wiki currency check (#134)
+## 2026-12-24: Settings carried over from the add-on template (#3)
 
-**Decision.** `publish-wiki.yml` runs `check-wiki-current.mjs` before publishing, except where `github.event.repository.is_template` is true.
+**Decision.** The package keeps the MIT license, the `statamic/cms` floor of `^6.43.2`, PHP `^8.4`, and Pest running on Windows as well as Linux.
 
-**Why.** The template's `docs/wiki/` pages are skeletons that hold placeholder text on purpose, so the check would fail every publish there. A generated repository is not a template, so its copy of the workflow runs the check with no edit. If the field were ever absent from the event, the check would run, which fails the publish and leaves the wiki as it was.
+**Why.** The repository was created from the add-on template, where each of these was decided (the template's issues 239, 197 and 201).
 
-**Rejected.** A condition on the repository name: a rename of the template's name through a generated repository's files could carry the skip into it. Filling in the skeletons so that they pass: the placeholder text is what an add-on replaces. Removing the step from the template's copy: the add-ons would not inherit it.
+**Rejected.** Deciding them again here: nothing about this package differs.
 
-**Companion.** `UAMS-Web/statamic-addon-template#134`.
-
-## 2026-12-14: The `statamic/cms` floor is `^6.43.2` (#197)
-
-**Decision.** `composer.json` requires `statamic/cms` `^6.43.2`, as every repository of the organization does.
-
-**Why.** `uams-web/patches-statamic-cms` pins an exact 6.43 release and the version in use is 6.43 or later. Under `^6.35`, only the `Compatibility (lowest statamic/cms)` job installed the older releases, resolving to the oldest one the constraint allowed; every other job and `composer.lock` ran 6.43.
-
-**Rejected.** Keeping `^6.35`: it promised compatibility with 6.35 through 6.42, which only the lowest-version job installed and no site of the organization runs, while the patched and deployed releases are 6.43 or later.
-
-**Companion.** `UAMS-Web/statamic-addon-template#197`.
-
-## 2026-12-14: Pest also runs on Windows (#201)
-
-**Decision.** The chain's `pest` job runs on `windows-latest` as well as `ubuntu-latest` (`windows-jobs: pest`). No job runs on macOS, and every other job stays on Linux. Add-ons already generated from the template keep their own workflow.
-
-**Why.** Two failures of parallel Pest workers happen only on Windows (`UAMS-Web/aether-logo-list#89`, `UAMS-Web/aether-multisite-forms#126`), and Ubuntu cannot reproduce either.
-
-**Rejected.** Linux only, which leaves both guards untested where they matter. Windows and macOS legs: no failure that only macOS shows is on record.
-
-**Companion.** `UAMS-Web/statamic-addon-template#201`.
-
-## 2026-12-23: The template and every add-on built from it are MIT-licensed (#239)
-
-**Decision.** The repository carries the MIT license in `LICENSE`, copyright UAMS Web Services, and `composer.json` declares `"license": "MIT"`. An add-on generated from the template keeps both. This replaces "It has no `LICENSE`, and `composer.json` has no `license` field" in the 2026-10-14 entry.
-
-**Why.** The operator ruled on 2026-12-23 that the Aether add-ons are licensed under MIT. The template is where every add-on starts, so the license lands here first.
-
-**Rejected.** Leaving the license to each add-on: every add-on would repeat the same change, and one generated in between would start without a license.
-
-**Companion.** `UAMS-Web/statamic-addon-template#239`.
+**Companion.** `UAMS-Web/aether-scss-importer#3`.

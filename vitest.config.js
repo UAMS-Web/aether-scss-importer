@@ -1,7 +1,7 @@
 import { configDefaults, defineConfig } from 'vitest/config';
 
 // Standalone Vitest config for the repository's own Node scripts (the guards in `scripts/`).
-// The add-on's PHP tests run under Pest, not here.
+// The package's PHP tests run under Pest, not here.
 export default defineConfig({
     test: {
         // `.claude/worktrees/` holds full checkouts of other branches, each carrying its own copy
