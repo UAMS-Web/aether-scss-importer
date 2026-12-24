@@ -3,11 +3,11 @@
 **Getting started**
 
 - [Installation (README)](https://github.com/UAMS-Web/aether-scss-importer#installation)
-- [Walkthrough](Walkthrough.md)
+- [Set up a site](Walkthrough.md)
 
 **Guides**
 
-- [Task guide](Task-guide.md)
+- [Add SCSS to an add-on](Task-guide.md)
 
 **Troubleshooting**
 

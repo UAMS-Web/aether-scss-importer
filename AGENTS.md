@@ -47,7 +47,7 @@ Skills: [`code-quality`](.claude/skills/code-quality/SKILL.md), [`decision-log`]
 
 ## About this repository
 
-A Sass importer (`uams-web/aether-scss-importer`, namespace `UAMSWeb\Aether\ScssImporter`) that lets installed Statamic add-ons contribute general SCSS to a host's Vite build. It is a plain Composer library that ships a JavaScript module; it registers nothing with Statamic or Laravel. The module is not built yet (issue 1).
+A Sass importer (`uams-web/aether-scss-importer`, namespace `UAMSWeb\Aether\ScssImporter`) that lets installed Statamic add-ons contribute general SCSS to a host's Vite build. It is a plain Composer library that ships a JavaScript module; it registers nothing with Statamic or Laravel. The module is `src/aether-scss-importer.mjs`, and hosts import it from `vendor/`.
 
 ### Commands
 
@@ -57,7 +57,7 @@ A Sass importer (`uams-web/aether-scss-importer`, namespace `UAMSWeb\Aether\Scss
 
 ### Layout and tests
 
-- The package has no PHP source and no `src/` directory (PHP floor `^8.4`, `statamic/cms` `^6.43.2`). `tests/Unit` boots nothing and pins `composer.json` and the README.
+- The package has no PHP source (PHP floor `^8.4`, `statamic/cms` `^6.43.2`): `src/` holds the importer module, which imports only Node built-ins. `tests/js/` holds its Vitest tests (`npm run test:scripts`, part of `composer ci`), and `tests/Unit` boots nothing and pins `composer.json` and the README.
 - Host-bound tests belong in `tests/Feature/` and are not part of `composer ci` (PHPStan excludes the directory); the `host-only-behavior-needs-a-host-run` rule says when a host run is required, and `docs/DEVELOPMENT.md` is the host setup and the commands to run them.
 - `composer test:tia` is Pest's test impact analysis for the inner loop: the first run records a dependency graph (needs PCOV; stored under `~/.pest/tia`, outside the repository), later runs replay unaffected tests from cache. It applies only to a full run, so `--testsuite` or `--filter` bypasses it, and it is never the gate: `composer ci` and CI run the real suite.
 - Tests run in parallel workers, so a test must not share mutable state with another: no fixed file paths, cache keys or Stache/form storage directories. Give each worker its own directory (`ParallelTesting::token()` or `uniqid()`) when a test writes files.
