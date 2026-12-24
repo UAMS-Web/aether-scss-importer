@@ -20,7 +20,9 @@ The message says one of these: `extra.aether.scss` is not a list of paths, a pat
 
 ## A newly installed add-on does not appear under the dev server
 
-Under `vite`, an edit to a file an add-on already declares is picked up on the next request. A change to which files are declared (an add-on installed, updated or removed) is not picked up on its own, because `installed.json` is not part of the stylesheet's import graph.
+Under `vite`, a newly installed add-on is not picked up on its own: none of its files is in the stylesheet's import graph yet, and `installed.json` is not either.
+
+An edit to a file an add-on already declares is picked up on the next request. So is removing an add-on, because its files were in the graph. A change to a declaration that touches no file already imported is expected to be missed as a new add-on is; that case was not measured.
 
 **Fix:** save any SCSS file the stylesheet imports, or restart the dev server.
 

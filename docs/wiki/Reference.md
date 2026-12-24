@@ -25,4 +25,4 @@ What the importer reads and in what order it loads it.
 
 ## Name collisions
 
-The files are loaded with `@import`, so every variable, mixin and function is global. When two add-ons define the same name, the later one replaces the earlier one for everything compiled after it, and nothing reports it. Prefix every member with the add-on's name.
+The files are loaded with `@import`, so every variable, mixin and function is global. When two add-ons define the same name, the later one replaces the earlier one for everything compiled after it, and nothing reports it. A variable declared with `!default` works the other way: the earlier value is kept. Prefix every member with the add-on's name.

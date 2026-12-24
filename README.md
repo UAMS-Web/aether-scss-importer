@@ -64,7 +64,7 @@ Add-ons load in package-name order, each add-on's files in the order it lists th
 
 ## Name collisions
 
-The files are loaded with `@import`, so every variable, mixin and function is global. When two add-ons define the same name, the later one silently replaces the earlier one for everything compiled after it. Prefix every member with the add-on's name, such as `$logo-list-gap` or `@mixin logo-list-grid`.
+The files are loaded with `@import`, so every variable, mixin and function is global. When two add-ons define the same name, the later one silently replaces the earlier one for everything compiled after it. A variable declared with `!default` keeps the earlier value instead. Prefix every member with the add-on's name, such as `$logo-list-gap` or `@mixin logo-list-grid`.
 
 The [wiki pages](docs/wiki/Home.md) cover the build errors and the dev server.
 
