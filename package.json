@@ -10,6 +10,8 @@
         "test:scripts": "vitest run"
     },
     "devDependencies": {
+        "@stryker-mutator/core": "^10.2.0",
+        "@stryker-mutator/vitest-runner": "^10.2.0",
         "cspell": "^10.7.0",
         "sass": "^1.109.0",
         "vite": "^8.4.5",
