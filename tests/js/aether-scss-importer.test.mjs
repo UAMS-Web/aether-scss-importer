@@ -92,7 +92,7 @@ describe('declaredAddonScss', () => {
     })
 
     it('looks in vendor under the package name when a record has no install path', () => {
-        const { name, extra } = addPackage('uams-web/aether-juliett', { statamic: {}, aether: { scss: ['x.scss'] } }, { 'x.scss': '' })
+        const { name, extra } = addPackage('uams-web/aether-juliet', { statamic: {}, aether: { scss: ['x.scss'] } }, { 'x.scss': '' })
         writeInstalled([{ name, extra }])
 
         expect(declaredAddonScss(root).map(({ file }) => file)).toEqual([path.join(root, 'vendor', name, 'x.scss')])
