@@ -13,6 +13,7 @@ name: CI
 # the chain reaches this repository only when the tag here moves. Dependabot offers that move in a
 # pull request.
 # `mutate: false` because the package has no PHP code to mutate: it ships a JavaScript module.
+# `js-mutation: true` mutates that module with StrykerJS instead, configured in `stryker.config.json`.
 # `mutate-ignore: true` keeps the check of `@pest-mutate-ignore` annotations: the chain's `mutation`
 # job still runs that check and skips the mutation run inside it. `Chain result` accepts a job that
 # an input switched off and fails on any other skip.
@@ -86,6 +87,12 @@ jobs:
       # without a mutation pass.
       mutate-ignore: true
       mutate-paths: src
+      # A pull request or push mutates the module only when the change touches it; a scheduled or
+      # dispatched run always does.
+      js-mutation: true
+      js-mutation-paths: src/aether-scss-importer.mjs
+      # `package.json` requires a newer npm than the runner's Node 22 ships, and `.npmrc` enforces it.
+      npm-version: ^11.10.0
       # Larastan and Pest against the newest `statamic/cms` the constraint allows; see the
       # compatibility legs below.
       compatibility-highest: true
