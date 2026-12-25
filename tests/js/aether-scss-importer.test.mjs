@@ -64,6 +64,7 @@ describe('declaredAddonScss', () => {
         writeInstalled([
             addPackage('uams-web/aether-alpha', { statamic: { name: 'Alpha' } }),
             addPackage('laravel/framework', {}),
+            { name: 'acme/no-extra', 'install-path': '../acme/no-extra' },
         ])
 
         expect(declaredAddonScss(root)).toEqual([])
@@ -80,6 +81,27 @@ describe('declaredAddonScss', () => {
             ['uams-web/aether-bravo', 'b.scss'],
             ['uams-web/aether-bravo', 'a.scss'],
         ])
+    })
+
+    it('reads each add-on from its install path, wherever that is', () => {
+        const record = addPackage('uams-web/aether-india', { statamic: {}, aether: { scss: ['x.scss'] } })
+        addPackage('elsewhere/aether-india', {}, { 'x.scss': '' })
+        writeInstalled([{ ...record, 'install-path': '../elsewhere/aether-india' }])
+
+        expect(declaredAddonScss(root).map(({ file }) => file)).toEqual([path.join(root, 'vendor', 'elsewhere', 'aether-india', 'x.scss')])
+    })
+
+    it('looks in vendor under the package name when a record has no install path', () => {
+        const { name, extra } = addPackage('uams-web/aether-juliett', { statamic: {}, aether: { scss: ['x.scss'] } }, { 'x.scss': '' })
+        writeInstalled([{ name, extra }])
+
+        expect(declaredAddonScss(root).map(({ file }) => file)).toEqual([path.join(root, 'vendor', name, 'x.scss')])
+    })
+
+    it('accepts an indented-syntax .sass file', () => {
+        writeInstalled([addPackage('uams-web/aether-kilo', { statamic: {}, aether: { scss: ['x.sass'] } }, { 'x.sass': '' })])
+
+        expect(declaredAddonScss(root).map(({ file }) => path.basename(file))).toEqual(['x.sass'])
     })
 
     it('ignores a package that declares SCSS but is not a Statamic add-on', () => {
@@ -117,6 +139,7 @@ describe('declaredAddonScss', () => {
         ['a string', 'x.scss'],
         ['an empty path', ['']],
         ['a non-string entry', [7]],
+        ['a list with one bad entry', ['x.scss', '']],
     ])('refuses extra.aether.scss given as %s', (_label, declared) => {
         writeInstalled([addPackage('uams-web/aether-golf', { statamic: {}, aether: { scss: declared } })])
 
@@ -206,6 +229,10 @@ describe('aetherScssImporter through Sass', () => {
 
         expect(before).not.toContain('.later')
         expect(after).toContain('.later')
+    })
+
+    it('loads nothing for a URL it does not own', () => {
+        expect(aetherScssImporter(root).load(new URL('aether:other'))).toBeNull()
     })
 
     it('leaves other URLs to the next importer', () => {

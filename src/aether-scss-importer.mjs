@@ -45,6 +45,7 @@ export function declaredAddonScss(root) {
         throw new Error(`aether-scss-importer: ${installedPath} not found. Run \`composer install\` before building the front end.`)
     }
 
+    // Stryker disable next-line StringLiteral: an empty encoding returns a Buffer, which JSON.parse decodes as UTF-8, so the result is the same
     const installed = JSON.parse(fs.readFileSync(installedPath, 'utf8'))
     const packages = Array.isArray(installed) ? installed : installed.packages
     if (! Array.isArray(packages)) {
@@ -53,8 +54,8 @@ export function declaredAddonScss(root) {
 
     // Keep the add-ons that declare SCSS, in package-name order
     const addons = packages
-        .filter((pkg) => pkg.extra?.statamic !== undefined && pkg.extra?.aether?.scss !== undefined)
-        .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
+        .filter((pkg) => pkg.extra?.statamic !== undefined && pkg.extra.aether?.scss !== undefined)
+        .sort((a, b) => Buffer.compare(Buffer.from(a.name), Buffer.from(b.name)))
 
     // Check and collect every file they declare
     const files = []
