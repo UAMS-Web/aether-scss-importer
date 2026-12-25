@@ -10,13 +10,12 @@ PHP 8.4 or later and Statamic 6.43.2 or later, matching `composer.json`.
 
 ## Installation
 
-The package is meant to be required by `uams-web/aether-shared`, so a site does not normally require it directly. The direct form is:
+The package is meant to be required by `uams-web/aether-shared`, so a site does not normally require it directly. It is not on Packagist yet, so the direct form names the repository first:
 
 ```bash
+composer config repositories.aether-scss-importer vcs https://github.com/UAMS-Web/aether-scss-importer
 composer require uams-web/aether-scss-importer
 ```
-
-It is not on Packagist yet.
 
 ## Host setup
 

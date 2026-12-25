@@ -1,6 +1,11 @@
 By the end of this page the site's build includes the general SCSS of every installed add-on that declares some.
 
-It assumes the package is installed. It comes in as a requirement of `uams-web/aether-shared`, or with `composer require uams-web/aether-scss-importer`.
+It assumes the package is installed. It is not on Packagist yet, so a site that requires it directly names the repository first:
+
+```bash
+composer config repositories.aether-scss-importer vcs https://github.com/UAMS-Web/aether-scss-importer
+composer require uams-web/aether-scss-importer
+```
 
 ## 1. Register the importer
 
