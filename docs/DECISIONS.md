@@ -55,3 +55,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Keeping Testbench, which keeps a test application that nothing tests. Removing `larastan/larastan` as well, a package move outside what #10 decided.
 
 **Companion.** `UAMS-Web/aether-scss-importer#26`, `UAMS-Web/aether-scss-importer#10`.
+
+## 2026-12-25: PHPStan is required directly and Larastan is removed (#30)
+
+**Decision.** `larastan/larastan` is removed from `require-dev`, and `phpstan/phpstan` is required there directly. This replaces the part of the #26 entry that kept the Larastan package.
+
+**Why.** Nothing boots a Laravel application, so Larastan is unused. A repository that is not a Laravel or Statamic application uses plain PHPStan under the `code-quality` skill, and it declares that dependency itself.
+
+**Rejected.** Keeping Larastan unused, which leaves a package with nothing to justify it. Removing it with no requirement, which breaks if `rector/rector` and `pestphp/pest-plugin-phpstan` both stop requiring PHPStan.
+
+**Companion.** `UAMS-Web/aether-scss-importer#30`, `UAMS-Web/aether-scss-importer#32`.

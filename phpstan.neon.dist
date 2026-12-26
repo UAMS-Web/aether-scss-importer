@@ -1,6 +1,6 @@
 # PHPStan configuration. The package has no PHP source, so this analyzes its
-# Pest tests only, without the Larastan extension, which needs a Laravel
-# application that nothing here boots (UAMS-Web/aether-scss-importer#26).
+# Pest tests only. Nothing here boots a Laravel application, so the repository
+# does not use Larastan (UAMS-Web/aether-scss-importer#30).
 includes:
     # PHPStan's opt-in preview channel: turns on rules and stricter analysis
     # that become default in the next major, so the eventual major upgrade
