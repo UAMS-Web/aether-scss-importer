@@ -42,10 +42,10 @@
     },
     "require-dev": {
         "cweagans/composer-patches": "^2.0",
-        "larastan/larastan": "^3.13",
         "laravel/pint": "^1.32",
         "pestphp/pest": "^5.3",
         "pestphp/pest-plugin-phpstan": "^5.2",
+        "phpstan/phpstan": "^2.4",
         "rector/rector": "^2.7",
         "uams-web/patches-pest-plugin-mutate": "^1.4.0"
     },
