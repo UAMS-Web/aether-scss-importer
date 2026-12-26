@@ -38,11 +38,9 @@ updates:
           - minor
           - patch
 
-  # The workflows, plus the local composite action they call.
+  # The workflows.
   - package-ecosystem: github-actions
-    directories:
-      - /
-      - /.github/actions/setup
+    directory: /
     target-branch: main
     schedule:
       interval: weekly
