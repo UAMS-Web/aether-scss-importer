@@ -151,12 +151,9 @@ return RectorConfig::configure()
     // RectorConfigBuilder::withPhpSets()). So composer.json carries
     // `"require": {"php": ">=<floor>"}`, the same floor as the line above.
     ->withPhpSets()
-    // Laravel and Statamic: `withComposerBased()` activates the sets whose composer
-    // constraints the installed packages satisfy (`driftingly/rector-laravel`
-    // loads its set providers internally since Rector 2.7; the older
-    // `withSetProviders()` call is deprecated and no longer applied).
+    // `withComposerBased()` activates the sets whose composer constraints the
+    // installed packages satisfy.
     ->withComposerBased(
-        laravel: true,
         phpunit: true,
     )
     //
@@ -173,4 +170,4 @@ return RectorConfig::configure()
     // `composer refactor`.
     ->withImportNames(importShortClasses: false, removeUnusedImports: false);
 
-// cspell:ignore driftingly fataling
+// cspell:ignore fataling

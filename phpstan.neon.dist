@@ -1,13 +1,7 @@
-# Shared starting Larastan configuration for Laravel and Statamic applications
-# (UAMS-Web/uams-claude-skills#10). Copy to the repository root as
-# `phpstan.neon.dist` and fill in every placeholder.
-#
-# Development dependency: composer require --dev "larastan/larastan:^3.0"
-# (Larastan 3 requires PHP 8.2 and Laravel 11.15 or later.) Larastan boots the
-# application to resolve types, so the `stan` job needs the framework prepared
-# (`.env`, application key) where a bare PHPStan run would not.
+# PHPStan configuration. The package has no PHP source, so this analyzes its
+# Pest tests only, without the Larastan extension, which needs a Laravel
+# application that nothing here boots (UAMS-Web/aether-scss-importer#26).
 includes:
-    - vendor/larastan/larastan/extension.neon
     # PHPStan's opt-in preview channel: turns on rules and stricter analysis
     # that become default in the next major, so the eventual major upgrade
     # carries no accumulated analysis debt. Ships inside phpstan/phpstan, so it

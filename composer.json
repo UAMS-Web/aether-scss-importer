@@ -42,15 +42,11 @@
     },
     "require-dev": {
         "cweagans/composer-patches": "^2.0",
-        "driftingly/rector-laravel": "^2.6",
         "larastan/larastan": "^3.13",
         "laravel/pint": "^1.32",
-        "orchestra/pest-plugin-testbench": "^5.1",
-        "orchestra/testbench": "^11.3",
         "pestphp/pest": "^5.3",
         "pestphp/pest-plugin-phpstan": "^5.2",
         "rector/rector": "^2.7",
-        "uams-web/patches-orchestra-testbench-core": "^1.3.0",
         "uams-web/patches-pest-plugin-mutate": "^1.4.0"
     },
     "config": {
@@ -81,9 +77,8 @@
             "@php -r \"is_file('scripts/setup-git-hooks.php') && require 'scripts/setup-git-hooks.php';\"",
             "@php .claude/skills/upstream-patch-lifecycle/scripts/ensure-patches-applied.php"
         ],
-        "test": "pest --parallel --testsuite=Unit",
+        "test": "pest --testsuite=Unit",
         "test:tia": "pest --tia --locally",
-        "test:serial": "pest --testsuite=Unit",
         "stan": "phpstan analyse --no-progress --memory-limit=2G",
         "test:mutate-ignore": "@php .claude/skills/pest-testing/scripts/check-mutate-ignore.php",
         "test:parallel-safe": "@php scripts/check-parallel-safe-tests.php",

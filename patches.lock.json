@@ -1,5 +1,5 @@
 {
-    "_hash": "fa37773a0a91fe1146e7380953d7aaa0251d82bc0d8a69725207406dedfdf7a6",
+    "_hash": "fddc1c484b0cb404bcc6047b595bdc9eccbd38a2a628a063b2a0078485fc2434",
     "patches": {
         "pestphp/pest-plugin-mutate": [
             {
@@ -167,18 +167,6 @@
                 "description": "Let a mutation run load the coverage report named by PEST_MUTATE_COVERAGE_REPORT instead of running the whole suite to produce one, and leave that report in place so another run can load it; a report that does not exist or cannot be loaded fails the run naming its path, and PEST_MUTATE_SUITE_SECONDS gives the mutant time limit the suite duration the skipped run did not measure (temporary; see UAMS-Web/patches-pest-plugin-mutate#138)",
                 "url": "vendor/uams-web/patches-pest-plugin-mutate/patches/pest-plugin-mutate-coverage-report.patch",
                 "sha256": "b75d33b8715e3f5028a23be70992670b5248466c579f236d5793b8c33295f3e1",
-                "depth": 1,
-                "extra": {
-                    "provenance": "patches-file:patches.json"
-                }
-            }
-        ],
-        "laravel/framework": [
-            {
-                "package": "laravel/framework",
-                "description": "Tolerate a lost facade stub rename on Windows (temporary; see UAMS-Web/patches-orchestra-testbench-core#6)",
-                "url": "vendor/uams-web/patches-orchestra-testbench-core/patches/laravel-facade-stub-rename.patch",
-                "sha256": "491022a3a4977b9ab33597d71cd5dcd4c6ccfe69529b33b0aabee0df5090ee80",
                 "depth": 1,
                 "extra": {
                     "provenance": "patches-file:patches.json"

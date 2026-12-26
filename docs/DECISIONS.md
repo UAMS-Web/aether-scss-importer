@@ -45,3 +45,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Deciding them again here: nothing about this package differs.
 
 **Companion.** `UAMS-Web/aether-scss-importer#3`.
+
+## 2026-12-25: PHP-only checks and tools are removed, and the tests run in one process (#26)
+
+**Decision.** The three `Compatibility` checks, Testbench, its Pest plugin, `rector-laravel` and the Testbench patch package are removed. `composer test` runs Pest in one process, and `phpstan.neon.dist` no longer includes the Larastan extension. The `larastan/larastan` package stays.
+
+**Why.** The package has no PHP source (#10). Without Testbench there is no Laravel application: the Larastan extension fails to load, and `pest --parallel` fails because `statamic/cms` keeps `laravel/framework` installed, which makes Pest use Laravel's parallel runner.
+
+**Rejected.** Keeping Testbench, which keeps a test application that nothing tests. Removing `larastan/larastan` as well, a package move outside what #10 decided.
+
+**Companion.** `UAMS-Web/aether-scss-importer#26`, `UAMS-Web/aether-scss-importer#10`.
